@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ─────────────────────────────────────────────── */
+
+
+/* ── Default theme: Lavender Mist ──────────────────────── */
+:root, [data-theme="lavender"] {
+  --radius: 1rem;
+  --bg-grad-1: oklch(0.92 0.05 290);
+  --bg-grad-2: oklch(0.94 0.04 320);
+  --bg-grad-3: oklch(0.96 0.03 250);
+  --background: oklch(0.97 0.02 290);
+  --foreground: oklch(0.22 0.04 285);
+  --surface: oklch(1 0 0 / 0.55);
+  --glass: oklch(1 0 0 / 0.45);
+  --glass-border: oklch(1 0 0 / 0.6);
+  --card: oklch(1 0 0 / 0.7);
+  --primary: oklch(0.55 0.18 290);
+  --primary-fg: oklch(0.99 0 0);
+  --secondary: oklch(0.93 0.04 290 / 0.7);
+  --secondary-fg: oklch(0.3 0.06 285);
+  --muted: oklch(0.94 0.02 290 / 0.5);
+  --muted-fg: oklch(0.5 0.04 285);
+  --accent: oklch(0.85 0.1 320);
+  --border: oklch(1 0 0 / 0.55);
+  --ring: oklch(0.6 0.18 290);
+}
+
+[data-theme="peach"] {
+  --bg-grad-1: oklch(0.94 0.06 50);
+  --bg-grad-2: oklch(0.93 0.07 20);
+  --bg-grad-3: oklch(0.96 0.04 70);
+  --background: oklch(0.97 0.03 40);
+  --foreground: oklch(0.25 0.05 30);
+  --primary: oklch(0.65 0.2 30);
+  --primary-fg: oklch(0.99 0 0);
+  --accent: oklch(0.85 0.13 50);
+  --muted-fg: oklch(0.5 0.05 30);
+  --ring: oklch(0.65 0.2 30);
+}
+
+[data-theme="mint"] {
+  --bg-grad-1: oklch(0.93 0.05 160);
+  --bg-grad-2: oklch(0.95 0.04 140);
+  --bg-grad-3: oklch(0.96 0.03 180);
+  --background: oklch(0.97 0.02 160);
+  --foreground: oklch(0.22 0.05 160);
+  --primary: oklch(0.5 0.15 160);
+  --primary-fg: oklch(0.99 0 0);
+  --accent: oklch(0.85 0.1 140);
+  --muted-fg: oklch(0.5 0.04 160);
+  --ring: oklch(0.55 0.15 160);
+}
+
+[data-theme="rose"] {
+  --bg-grad-1: oklch(0.94 0.05 10);
+  --bg-grad-2: oklch(0.93 0.06 350);
+  --bg-grad-3: oklch(0.96 0.03 20);
+  --background: oklch(0.97 0.02 10);
+  --foreground: oklch(0.24 0.05 10);
+  --primary: oklch(0.6 0.2 10);
+  --primary-fg: oklch(0.99 0 0);
+  --accent: oklch(0.85 0.12 350);
+  --muted-fg: oklch(0.5 0.04 10);
+  --ring: oklch(0.62 0.2 10);
+}
+
+[data-theme="midnight"] {
+  --bg-grad-1: oklch(0.18 0.04 285);
+  --bg-grad-2: oklch(0.16 0.05 270);
+  --bg-grad-3: oklch(0.2 0.03 300);
+  --background: oklch(0.15 0.04 280);
+  --foreground: oklch(0.92 0.02 280);
+  --surface: oklch(1 0 0 / 0.07);
+  --glass: oklch(1 0 0 / 0.06);
+  --glass-border: oklch(1 0 0 / 0.12);
+  --card: oklch(1 0 0 / 0.08);
+  --primary: oklch(0.7 0.2 290);
+  --primary-fg: oklch(0.12 0.03 285);
+  --secondary: oklch(1 0 0 / 0.1);
+  --secondary-fg: oklch(0.85 0.03 280);
+  --muted: oklch(1 0 0 / 0.07);
+  --muted-fg: oklch(0.6 0.04 280);
+  --accent: oklch(0.75 0.12 320);
+  --border: oklch(1 0 0 / 0.12);
+  --ring: oklch(0.7 0.2 290);
+}
+
+/* ── Accessibility: видимый фокус с клавиатуры ────────── */
+/* Компоненты сбрасывают outline инлайново, так что возвращаем его
+   через :focus-visible на уровне токена --ring для каждой темы. */
+:focus-visible {
+  outline: 2px solid var(--ring, #a78bfa);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── Base ──────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at 20% 0%, var(--bg-grad-1) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 100%, var(--bg-grad-2) 0%, transparent 60%),
+              radial-gradient(ellipse at 50% 50%, var(--bg-grad-3) 0%, transparent 80%),
+              var(--background);
+}
+
+/* ── Glass utilities ───────────────────────────────────── */
+.glass {
+  background: var(--glass, rgba(255,255,255,0.45));
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border, rgba(255,255,255,0.6));
+}
+.glass-soft {
+  background: var(--surface, rgba(255,255,255,0.55));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border, rgba(255,255,255,0.55));
+}
+.hover-lift { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.hover-lift:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--muted-fg, #aaa); border-radius: 9999px; }
+
+/* ── Titlebar drag region ──────────────────────────────── */
+.titlebar-drag { -webkit-app-region: drag; }
+.titlebar-no-drag { -webkit-app-region: no-drag; }
+
+/* ── Vertical slider ───────────────────────────────────── */
+.vertical-slider {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  appearance: slider-vertical;
+  -webkit-appearance: slider-vertical;
+  width: 22px;
+  height: 120px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+input[type="range"] {
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* ── Animations ────────────────────────────────────────── */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+
+/* Мягкий "стеклянный" переход между вкладками: лёгкое размытие в фокус,
+   а не просто fade — перекликается с материалом (blur/glass) интерфейса. */
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+.view-transition {
+  height: 100%;
+  animation: viewFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .view-transition, .animate-fade-in { animation: none; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 1s linear infinite; }
+
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+.animate-pulse { animation: pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
